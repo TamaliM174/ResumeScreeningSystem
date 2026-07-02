@@ -20,10 +20,7 @@ le = joblib.load("label_encoder.pkl")
 
 stop_words = set(stopwords.words("english"))
 lemmatizer = WordNetLemmatizer()
-
-# -----------------------------
 # Text Cleaning Function
-# -----------------------------
 def clean_text(text):
     text = text.lower()
     text = text.replace("â¢", " ")
@@ -52,11 +49,7 @@ def clean_text(text):
         clean_words.append(lemmatizer.lemmatize(word))
 
     return " ".join(clean_words)
-
-
-# -----------------------------
 # Streamlit UI
-# -----------------------------
 st.set_page_config(page_title="Resume Screening", page_icon="📄")
 
 st.title("📄 Resume Screening System")
@@ -129,9 +122,8 @@ Predicted Category:
 
 """
 
-        # -----------------------------
+        
         # Missing Skills
-        # -----------------------------
         if job_description.strip() != "":
 
             cleaned_job = clean_text(job_description)
@@ -157,10 +149,7 @@ Predicted Category:
             else:
                 st.success("No missing skills found.")
                 report += "No missing skills found.\n"
-
-        # -----------------------------
         # Download Report
-        # -----------------------------
         st.download_button(
             label="📥 Download Resume Analysis Report",
             data=report,
